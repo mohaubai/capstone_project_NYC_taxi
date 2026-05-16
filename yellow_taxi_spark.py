@@ -13,7 +13,10 @@ data = spark.read.parquet('gs://data_company_taxi_data/yellow_tripdata_2025_01.p
 
 
 df = data.select("VendorID", "tpep_pickup_datetime", "tpep_dropoff_datetime", "trip_distance", "fare_amount", "total_amount", "payment_type")
-print(df.count())
+#print(df.count())
 
 clean_df = df.filter(df['fare_amount'] > 0).filter(df['trip_distance'] > 0).filter(df['tpep_pickup_datetime'].isNotNull()).filter(df['tpep_dropoff_datetime'].isNotNull())
-print(clean_df.count())
+#print(clean_df.count())
+
+#store clean transformed data into GCS storage bucket
+clean_df.write.mode("overwrite").parquet('gs://data_company_taxi_data/silver/clean_yellow_tripdata_2025_01')
